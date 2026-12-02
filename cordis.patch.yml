@@ -1,0 +1,6 @@
+# Register the Croli provider. The plugin reads the device signing key from
+# the Windows Credential Manager and exchanges the Clerk token for a gateway
+# key on demand; no separate login flow and no always-on Croli process.
+- insert:
+    - id: dsh-connect-croli
+      name: dsh-connect-croli

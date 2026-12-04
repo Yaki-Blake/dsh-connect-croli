@@ -68,6 +68,8 @@ dsh plugin --profile <profile> add https://github.com/Yaki-Blake/dsh-connect-cro
 
 详见 [docs/PRIVACY.md](docs/PRIVACY.md)。要点：设备私钥和 Clerk token 只在本机使用，只发往 `ds.croli.net` / `api.croli.net` / `clerk.croli.net`；账号 token 明文存在 `~/.dsh/dsh-connect-croli.accounts.json`，只有当前用户可读，删除文件或在界面里删账号即可清除；没有任何遥测。
 
+`/plugins/dsh-connect-croli/*` 下的每个账号路由都先经过 DSH 自身的信任闸门：向组合的 `connection` 服务问一次 `requestRejection`，与官方 `open-in-app` 插件用的是同一道检查——防 DNS 重绑定的 Host/Origin 校验，以及守卫 Web GUI 的登录 cookie。所以浏览器里随便打开的网页既读不到账号列表，也触发不了导入登录态。该服务不存在时这些路由不会挂载，检查自身抛错时按拒绝处理。
+
 ## 限制
 
 - **只支持 Windows**（读设备键依赖 `CredReadW`）。

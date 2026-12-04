@@ -82,6 +82,7 @@ See [docs/PRIVACY.md](docs/PRIVACY.md). In short:
 
 - The plugin reads the Croli device private key from `HKCU` credentials and the Clerk token from `%APPDATA%\croli\auth.json` / its own account store. Both stay on the machine and are only used to sign requests to `ds.croli.net` / `api.croli.net` / `clerk.croli.net`.
 - Account tokens are stored in `~/.dsh/dsh-connect-croli.accounts.json` in plain text, readable by the current user only. Delete the file (or the account in the UI) to remove them.
+- **Every account route is gated by DSH's own trust fence.** Requests under `/plugins/dsh-connect-croli/*` first ask the composition's `connection` service (`requestRejection`), the same check the bundled `open-in-app` plugin uses: the Host/Origin checks that defeat DNS rebinding and cross-site calls, plus the browser login-token cookie that gates the DSH web GUI. A page open in your browser therefore cannot read the account list or trigger a credential import. The routes are only mounted when that service is present, and a throwing fence fails closed.
 - No telemetry, no third-party endpoints, no bundled analytics.
 
 ## Limitations

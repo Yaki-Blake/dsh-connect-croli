@@ -1,7 +1,7 @@
 {
   "name": "dsh-connect-croli",
   "displayName": "DSH Connect Croli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Croli models for DeepSeek Harness: device-key signed local shim, multi-account pool (web login / local import / gateway key), credits panel and trial-quota refill.",
   "license": "MIT",
   "author": "Yaki-Blake",
